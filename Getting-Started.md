@@ -28,5 +28,22 @@ You can access your browser through the BrowseManager:
 
     var browser = BrowseManager.Browser<MyBrowser>();
 
-Once you have your browser you then need to build your browse request by letting it know what facets the user has selected
+Once you have your browser you then need to build your browse request by letting it know what facets the user has selected. We do this here by passing the querystring to the ConvertBrowseRequest method.
+
     var browserRequest = browser.ConvertBrowseRequest(Request.QueryString.AllKeys.SelectMany(Request.QueryString.GetValues, (k, v) => new KeyValuePair<string, string>(k, v)).ToList());
+
+You are now ready to execute your browse request by calling the Browse method and then do as you please with your results. Here we load typed IPublishedContent objects for each results.
+
+    var results = browser.Browse(browserRequest);
+
+    var products = Umbraco.TypedContent(results.Hits.Select(x => x.StoredFields.Get("id")))
+
+Along with the hits you then also get access to the facet map which holds all the information about your facets. There is a useful method on the BaseBrowser to convert the FacetMap property to a more useful FacetGroup which helps with things like getting labels for facet values etc.
+
+    viewModel.FacetGroups = browser.ConvertToFacetGroups(results.FacetMap);
+    viewModel.TotalResults = results.NumHits;
+    viewModel.TotalDocs = results.TotalDocs;
+    viewModel.HasNextPage = browserRequest.Count < results.NumHits;
+
+
+
