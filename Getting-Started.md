@@ -28,9 +28,9 @@ You can access your browser through the BrowseManager:
 
     var browser = BrowseManager.Browser<MyBrowser>();
 
-Once you have your browser you then need to build your browse request by letting it know what facets the user has selected. We do this here by passing the querystring to the ConvertBrowseRequest method.
+Once you have your browser you then need to build your browse request by letting it know what facets the user has selected. We do this here by passing the querystring to the CreateBrowseRequest method.
 
-    var browserRequest = browser.ConvertBrowseRequest(Request.QueryString.AllKeys.SelectMany(Request.QueryString.GetValues, (k, v) => new KeyValuePair<string, string>(k, v)).ToList());
+    var browserRequest = browser.CreateBrowseRequest(Request.QueryString.AllKeys.SelectMany(Request.QueryString.GetValues, (k, v) => new KeyValuePair<string, string>(k, v)).ToList());
 
 You are now ready to execute your browse request by calling the Browse method and then do as you please with your results. Here we load typed IPublishedContent objects for each results.
 
