@@ -1,4 +1,3 @@
-# Getting Started
 Once you have installed the package via Nuget you are now ready to start building your facets.
 
 ## Building your browser
